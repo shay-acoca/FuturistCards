@@ -39,7 +39,8 @@ module.exports = function authRoutes(config, requireUser) {
     validate(schemas.login),
     asyncRoute(async (req, res) => {
       const { email, password } = req.body;
-      const user = await User.findOne({ email, isDemo: false, isSystem: { $ne: true } }).select('+passwordHash +password');
+      // $ne rather than false: version 1 accounts have no isDemo field at all.
+      const user = await User.findOne({ email, isDemo: { $ne: true }, isSystem: { $ne: true } }).select('+passwordHash +password');
       const hash = user?.passwordHash || user?.password || DUMMY_HASH;
       const ok = await bcrypt.compare(password, hash);
       if (!user || !ok) return res.status(401).json({ message: 'Wrong e-mail or password.' });
