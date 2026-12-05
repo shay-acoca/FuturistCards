@@ -18,11 +18,11 @@ const shots = [
 
 const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 for (const [name, path, viewport] of shots) {
-  const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1.5 });
   await page.goto(base + path, { waitUntil: 'networkidle', timeout: 90000 });
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `${out}${name}.png` });
-  console.log(`saved ${name}.png`);
+  await page.screenshot({ path: `${out}${name}.jpg`, type: 'jpeg', quality: 82 });
+  console.log(`saved ${name}.jpg`);
   await page.close();
 }
 await browser.close();

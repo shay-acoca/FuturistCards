@@ -11,7 +11,7 @@ export async function mockApi(page, { offline = false } = {}) {
   const db = { cards: new Map(), seq: 0 };
   const publicView = (c) => ({ slug: c.slug, template: c.template, theme: c.theme, profile: c.profile, contact: c.contact, socials: c.socials, views: c.views, isShowcase: !!c.isShowcase, updatedAt: c.updatedAt });
   const ownerView = (c) => ({ ...publicView(c), id: c.id, visibility: c.visibility, isDemo: true, createdAt: c.updatedAt });
-  for (const c of showcase.cards) db.cards.set(`s-${c.slug}`, { ...c, id: `s-${c.slug}`, isShowcase: true, visibility: 'link', views: 12, updatedAt: new Date().toISOString() });
+  for (const c of showcase.cards) db.cards.set(`s-${c.slug}`, { ...c, id: `s-${c.slug}`, isShowcase: true, visibility: 'link', views: 0, updatedAt: new Date().toISOString() });
   const create = (body) => {
     db.seq += 1;
     const id = `card${db.seq}`;
