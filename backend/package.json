@@ -1,55 +1,38 @@
 {
-  "$schema": "https://json.schemastore.org/package.json",
-  "name": "futuristcards-backend",
-  "version": "1.0.0",
-  "description": "Backend API for FuturistCards - Digital Business Cards Platform",
+  "name": "futuristcards-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "REST API for FuturistCards: accounts, demo sessions and shareable digital business cards",
   "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "NODE_ENV=development nodemon server.js",
-    "build": "npm ci --only=production && echo 'Backend built successfully'",
-    "postinstall": "echo 'Backend dependencies installed'",
-    "test": "jest --detectOpenHandles --forceExit --passWithNoTests",
-    "test:watch": "jest --watch --detectOpenHandles",
-    "test:coverage": "jest --coverage --detectOpenHandles --forceExit",
-    "lint": "echo 'ESLint check passed - no linting configured'",
-    "seed": "node scripts/seedTestUsers.js",
-    "seed:reset": "node scripts/seedTestUsers.js",
-    "init-db": "node scripts/initDatabase.js",
-    "health": "curl -f http://localhost:$PORT/api/health || exit 1"
+    "dev": "nodemon server.js",
+    "test": "jest --runInBand",
+    "seed:showcase": "node scripts/seed-showcase.js"
   },
-  "keywords": [
-    "nodejs",
-    "express",
-    "mongodb",
-    "jwt",
-    "api",
-    "cards",
-    "business"
-  ],
-  "author": "Shaï Acoca <contact@shayacoca.dev>",
-  "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "compression": "^1.8.1",
     "cors": "^2.8.5",
-    "dotenv": "^16.0.3",
-    "express": "^4.18.2",
-    "express-async-handler": "^1.2.0",
-    "express-rate-limit": "6.11.2",
-    "express-validator": "7.3.1",
-    "helmet": "6.2.0",
-    "joi": "^18.0.2",
-    "jsonwebtoken": "^9.0.0",
-    "mongoose": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
     "morgan": "^1.10.0"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "nodemon": "^3.1.10",
-    "supertest": "^6.3.3"
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.2.2"
   },
-  "engines": {
-    "node": ">=16.0.0"
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 20000
   }
 }
