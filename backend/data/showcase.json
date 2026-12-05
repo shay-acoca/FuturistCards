@@ -1,0 +1,67 @@
+{
+  "note": "Fictional sample cards shown in the gallery. Names, companies and contact details are invented; phone numbers use the 555-01xx range reserved for fiction and e-mail addresses use example.com.",
+  "cards": [
+    {
+      "slug": "maya-ronen",
+      "template": "aurora",
+      "theme": { "accent": "#8ab4ff", "font": "sans", "layout": "left" },
+      "profile": { "fullName": "Maya Ronen", "title": "Product Designer", "company": "Lumen Atelier", "bio": "Designs calm interfaces for health and finance apps.", "location": "Tel Aviv" },
+      "contact": { "email": "maya@example.com", "phone": "+1 555 0101", "website": "https://example.com/maya" }
+    },
+    {
+      "slug": "daniel-mor",
+      "template": "graphite",
+      "theme": { "accent": "#5eead4", "font": "mono", "layout": "left" },
+      "profile": { "fullName": "Daniel Mor", "title": "Backend Engineer", "company": "Kite Robotics", "bio": "Builds fleet telemetry services in Go and Node.js.", "location": "Haifa" },
+      "contact": { "email": "daniel@example.com", "phone": "+1 555 0102", "website": "https://example.com/daniel" }
+    },
+    {
+      "slug": "leah-adler",
+      "template": "prism",
+      "theme": { "accent": "#c4b5fd", "font": "sans", "layout": "center" },
+      "profile": { "fullName": "Leah Adler", "title": "Creative Director", "company": "Prism & Co. Studio", "bio": "Brand systems for museums and festivals.", "location": "Jerusalem" },
+      "contact": { "email": "leah@example.com", "phone": "+1 555 0103", "website": "https://example.com/leah" }
+    },
+    {
+      "slug": "yonatan-katz",
+      "template": "paper",
+      "theme": { "accent": "#c2410c", "font": "serif", "layout": "left" },
+      "profile": { "fullName": "Yonatan Katz", "title": "Architect", "company": "Cedar & Stone Architects", "bio": "Residential projects in local stone and timber.", "location": "Beersheba" },
+      "contact": { "email": "yonatan@example.com", "phone": "+1 555 0104", "website": "https://example.com/yonatan" }
+    },
+    {
+      "slug": "noa-ben-ami",
+      "template": "midnight",
+      "theme": { "accent": "#8ab4ff", "font": "sans", "layout": "center" },
+      "profile": { "fullName": "Noa Ben-Ami", "title": "Data Scientist", "company": "Orbit Analytics", "bio": "Forecasting models for logistics networks.", "location": "Ramat Gan" },
+      "contact": { "email": "noa@example.com", "phone": "+1 555 0105", "website": "https://example.com/noa" }
+    },
+    {
+      "slug": "eitan-shalev",
+      "template": "solar",
+      "theme": { "accent": "#fda4af", "font": "serif", "layout": "left" },
+      "profile": { "fullName": "Eitan Shalev", "title": "Chef and Founder", "company": "Saffron Kitchen Studio", "bio": "Seasonal tasting menus and cooking classes.", "location": "Jaffa" },
+      "contact": { "email": "eitan@example.com", "phone": "+1 555 0106", "website": "https://example.com/eitan" }
+    },
+    {
+      "slug": "rina-cohen",
+      "template": "aurora",
+      "theme": { "accent": "#5eead4", "font": "sans", "layout": "center" },
+      "profile": { "fullName": "Rina Cohen", "title": "Physiotherapist", "company": "Halo Health Clinic", "bio": "Sports rehabilitation and posture coaching.", "location": "Herzliya" },
+      "contact": { "email": "rina@example.com", "phone": "+1 555 0107", "website": "https://example.com/rina" }
+    },
+    {
+      "slug": "amir-levi",
+      "template": "graphite",
+      "theme": { "accent": "#f8fafc", "font": "serif", "layout": "left" },
+      "profile": { "fullName": "Amir Levi", "title": "Startup Lawyer", "company": "Blue Harbor Legal", "bio": "Contracts and funding rounds for early-stage teams.", "location": "Petah Tikva" },
+      "contact": { "email": "amir@example.com", "phone": "+1 555 0108", "website": "https://example.com/amir" }
+    }
+  ],
+  "demoStarter": {
+    "template": "aurora",
+    "theme": { "accent": "#8ab4ff", "font": "sans", "layout": "left" },
+    "profile": { "fullName": "Alex Morgan", "title": "Product Manager", "company": "Demo Company", "bio": "Edit this card in the studio: every change appears live on the preview.", "location": "Tel Aviv" },
+    "contact": { "email": "alex@example.com", "phone": "+1 555 0110", "website": "https://example.com" }
+  }
+}

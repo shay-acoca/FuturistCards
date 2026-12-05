@@ -1,0 +1,8 @@
+{
+  "templates": ["aurora", "graphite", "prism", "paper", "midnight", "solar"],
+  "fonts": ["sans", "serif", "mono"],
+  "layouts": ["left", "center"],
+  "accents": ["#8ab4ff", "#5eead4", "#c4b5fd", "#fda4af", "#fcd34d", "#f8fafc"],
+  "visibility": ["link", "private"],
+  "limits": { "demoCards": 6, "userCards": 50 }
+}

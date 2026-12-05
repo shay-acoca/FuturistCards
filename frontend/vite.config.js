@@ -1,59 +1,28 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { resolve, dirname } from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
+// The gallery data and card options live in backend/data and are shared with the API.
 export default defineConfig({
-  base: '/',
-  plugins: [
-    react({
-      jsxRuntime: 'automatic'
-    })
-  ],
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, './src'),
-      '@components': resolve(__dirname, './src/components'),
-      '@pages': resolve(__dirname, './src/pages'),
-      '@utils': resolve(__dirname, './src/utils'),
-      '@services': resolve(__dirname, './src/services'),
-      '@context': resolve(__dirname, './src/context'),
-      '@assets': resolve(__dirname, './src/assets')
-    }
-  },
+  plugins: [react()],
   server: {
-    port: 3010,
-    host: true,
-    open: false,
-    strictPort: true
-  },
-  preview: {
-    port: 3010,
-    host: true
-  },
-  define: {
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production')
+    port: 5173,
+    fs: { allow: ['..'] },
+    proxy: { '/api': 'http://localhost:5001' },
   },
   build: {
-    outDir: 'dist',
-    emptyOutDir: true,
-    assetsDir: 'assets',
-    sourcemap: true,
-    target: 'es2015',
-    chunkSizeWarningLimit: 1000,
+    target: 'es2020',
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['framer-motion', '@heroicons/react']
-        }
-      }
-    }
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'react';
+          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/motion-')) return 'motion';
+          return undefined;
+        },
+      },
+    },
   },
-  optimizeDeps: {
-    include: ['react', 'react-dom', 'react-router-dom', 'axios', 'framer-motion']
-  }
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.{js,jsx}'],
+  },
 });
