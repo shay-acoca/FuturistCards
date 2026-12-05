@@ -1,31 +1,19 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
-import { ThemeProvider } from './context/ThemeProvider'
-import { AuthProvider } from './context/AuthContext'
-import { FavoritesProvider } from './context/FavoritesContext'
-import ErrorBoundary from './components/common/ErrorBoundary'
-import './utils/errorHandler' // Global error handling
-import App from './App'
-import './index.css'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import './styles/index.css';
+import App from './App';
+import { I18nProvider } from './i18n';
 
-// Main application entry point
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <ErrorBoundary>
-      <HelmetProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <ThemeProvider>
-              <FavoritesProvider>
-                <App />
-              </FavoritesProvider>
-            </ThemeProvider>
-          </AuthProvider>
-        </BrowserRouter>
-      </HelmetProvider>
-    </ErrorBoundary>
-  </React.StrictMode>
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <I18nProvider>
+        <App />
+      </I18nProvider>
+    </BrowserRouter>
+  </StrictMode>
 );

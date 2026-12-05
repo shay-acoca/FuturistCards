@@ -1,16 +1,2 @@
 User-agent: *
 Allow: /
-Allow: /cards
-Allow: /login
-Allow: /register
-
-Disallow: /dashboard
-Disallow: /admin
-Disallow: /api/
-Disallow: /my-cards
-Disallow: /create-card
-Disallow: /edit-card/
-Disallow: /favorites
-Disallow: /profile
-
-Sitemap: https://futuristcards.vercel.app/sitemap.xml
