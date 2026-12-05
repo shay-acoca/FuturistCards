@@ -57,6 +57,19 @@ describeDb('demo sessions', () => {
     expect(res.status).toBe(401);
   });
 
+  test('a card designed before the demo becomes the starter card', async () => {
+    const card = { template: 'solar', profile: { fullName: 'Visitor Card' }, socials: { github: '@me' }, owner: 'x' };
+    const res = await request(app).post('/api/auth/demo').send({ card });
+    expect(res.status).toBe(201);
+    const stored = await Card.findById(res.body.starterCardId);
+    expect(stored).toMatchObject({ template: 'solar', isDemo: true });
+    expect(stored.profile.fullName).toBe('Visitor Card');
+    expect(stored.socials.github).toBe('me');
+    expect(String(stored.owner)).toBe(res.body.user.id);
+    const bad = await request(app).post('/api/auth/demo').send({ card: { profile: {} } });
+    expect(bad.status).toBe(400);
+  });
+
   test('demo accounts cannot log in with a password', async () => {
     const { body } = await request(app).post('/api/auth/demo');
     const user = await User.findById(body.user.id);

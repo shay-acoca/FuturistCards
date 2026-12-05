@@ -6,7 +6,7 @@ const Card = require('../models/Card');
 const asyncRoute = require('../lib/asyncRoute');
 const { makeSlug } = require('../lib/slug');
 const { demoStarter } = require('../lib/showcase');
-const { schemas, validate } = require('../lib/validation');
+const { schemas, validate, check } = require('../lib/validation');
 const { signToken } = require('../middleware/auth');
 const { authLimiter, demoLimiter } = require('../middleware/rateLimits');
 
@@ -56,11 +56,19 @@ module.exports = function authRoutes(config, requireUser) {
 
   // A private sandbox per visitor: a temporary user with one starter card.
   // Everything is deleted by MongoDB 24 hours later, so visitors never share data.
+  // A visitor who designed a card before starting the demo sends it as { card }
+  // and it becomes the starter card.
   router.post(
     '/demo',
     demoLimiter,
     asyncRoute(async (req, res) => {
       if (!config.demoMode) return res.status(403).json({ message: 'The demo is turned off on this server.' });
+      let starter = demoStarter;
+      if (req.body && req.body.card) {
+        const { value, problem } = check(schemas.createCard, req.body.card);
+        if (problem) return res.status(400).json(problem);
+        starter = value;
+      }
       const expiresAt = new Date(Date.now() + DEMO_TTL_MS);
       const id = crypto.randomBytes(6).toString('hex');
       const user = await User.create({
@@ -70,9 +78,9 @@ module.exports = function authRoutes(config, requireUser) {
         expiresAt,
       });
       const card = await Card.create({
-        ...demoStarter,
+        ...starter,
         owner: user._id,
-        slug: makeSlug(demoStarter.profile.fullName),
+        slug: makeSlug(starter.profile.fullName),
         isDemo: true,
         expiresAt,
       });

@@ -61,20 +61,26 @@ const schemas = {
   }),
 };
 
+function check(schema, input) {
+  const { value, error } = schema.validate(input ?? {}, { abortEarly: false, stripUnknown: true });
+  if (!error) return { value };
+  return {
+    problem: {
+      message: 'Validation failed',
+      errors: error.details.map((d) => ({ field: d.path.join('.'), message: d.message.replace(/"/g, '') })),
+    },
+  };
+}
+
 // Express middleware: replaces req[source] with the validated, trimmed value and drops unknown keys.
 function validate(schema, source = 'body') {
   return (req, res, next) => {
-    const { value, error } = schema.validate(req[source] ?? {}, { abortEarly: false, stripUnknown: true });
-    if (error) {
-      return res.status(400).json({
-        message: 'Validation failed',
-        errors: error.details.map((d) => ({ field: d.path.join('.'), message: d.message.replace(/"/g, '') })),
-      });
-    }
+    const { value, problem } = check(schema, req[source]);
+    if (problem) return res.status(400).json(problem);
     if (source === 'query') req.validQuery = value;
     else req[source] = value;
     return next();
   };
 }
 
-module.exports = { schemas, validate };
+module.exports = { schemas, validate, check };
