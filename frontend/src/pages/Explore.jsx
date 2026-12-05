@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import CardFace from '../components/CardFace';
@@ -21,8 +21,18 @@ export default function Explore() {
   const { t } = useI18n();
   useDocumentTitle(t('explore.title'));
   const [params, setParams] = useSearchParams();
-  const template = params.get('template') || '';
-  const q = params.get('q') || '';
+  // Filters live in state and are mirrored to the URL, so two quick changes
+  // (a chip, then typing) never overwrite each other with a stale URL.
+  const [filters, setFilters] = useState(() => ({ template: params.get('template') || '', q: params.get('q') || '' }));
+  const { template, q } = filters;
+  const setParamsRef = useRef(setParams);
+  setParamsRef.current = setParams;
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (template) next.set('template', template);
+    if (q) next.set('q', q);
+    setParamsRef.current(next, { replace: true });
+  }, [template, q]);
   const [remote, setRemote] = useState(null);
   const [fallback, setFallback] = useState(false);
 
@@ -42,12 +52,7 @@ export default function Explore() {
     [remote, template, q]
   );
 
-  const update = (key, value) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    setParams(next, { replace: true });
-  };
+  const update = (key, value) => setFilters((current) => ({ ...current, [key]: value }));
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-12">
