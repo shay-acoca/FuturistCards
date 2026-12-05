@@ -3,9 +3,18 @@ import { readFileSync } from 'node:fs';
 const showcase = JSON.parse(readFileSync(new URL('../../backend/data/showcase.json', import.meta.url), 'utf8'));
 
 // In-memory stand-in for the API, close enough to the real routes for UI journeys.
-export async function mockApi(page, { offline = false } = {}) {
+export async function mockApi(page, { offline = false, databaseDown = false } = {}) {
   if (offline) {
     await page.route('**/api/**', (route) => route.abort('failed'));
+    return null;
+  }
+  if (databaseDown) {
+    // What the real API answers when MongoDB is unreachable.
+    await page.route('**/api/**', (route) =>
+      route.request().url().endsWith('/api/health')
+        ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ok', database: 'disconnected', demoMode: true }) })
+        : route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'The database is not reachable right now. Try again in a minute.' }) })
+    );
     return null;
   }
   const db = { cards: new Map(), seq: 0 };

@@ -55,6 +55,17 @@ test('the studio shows field errors and keeps work on the device when offline', 
   await expect(page.getByText('Alex Morgan').first()).toBeVisible();
 });
 
+test('when the API answers but its database is down, the studio saves on the device', async ({ page }, testInfo) => {
+  await mockApi(page, { databaseDown: true });
+  await page.goto('/studio');
+  await expect(page.getByText('The server is not reachable.', { exact: false })).toBeVisible();
+  await publishButton(page, testInfo).click();
+  await expect(page.getByText('Saved on this device.', { exact: false })).toBeVisible();
+  await expect(page).toHaveURL(/\/studio\/local-/);
+  await page.goto('/c/maya-ronen');
+  await expect(page.getByRole('heading', { level: 1, name: 'Maya Ronen' })).toBeVisible();
+});
+
 test('a public card exports a vCard and an image', async ({ page }) => {
   await mockApi(page);
   await page.goto('/c/maya-ronen');
