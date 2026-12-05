@@ -152,9 +152,9 @@ Request and response examples: [docs/API.md](docs/API.md).
 | Suite | Command | Result (December 2026) |
 |---|---|---|
 | API without database | `cd backend && npm test` | 24 passed locally; the 23 database tests are skipped without `MONGODB_TEST_URI` |
-| API with MongoDB | CI job `API (Jest + MongoDB)` | See the pull request checks |
+| API with MongoDB | CI job `API (Jest + MongoDB)` | 47 passed (GitHub Actions, MongoDB 7) |
 | Web unit | `cd frontend && npm run test:unit` | 20 passed |
-| End to end | `npm run test:e2e` | 14 journeys (desktop + mobile) and 7 layout checks passed locally |
+| End to end | `npm run test:e2e` | 21 passed, 7 skipped (layout checks in one browser), locally and in CI |
 
 Details: [docs/TESTING.md](docs/TESTING.md).
 

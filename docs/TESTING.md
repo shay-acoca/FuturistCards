@@ -31,10 +31,10 @@ PW_CHANNEL=chrome npm run test:e2e   # Playwright against the production build
 
 ## Results
 
-| Suite | Local (5 December 2026) |
-|---|---|
-| API without database | 24 passed, 23 skipped |
-| Web unit | 20 passed |
-| Playwright | 21 passed, 7 skipped (layout checks run in one browser) |
+| Suite | Local (5 December 2026) | GitHub Actions (commit `f3a2424`) |
+|---|---|---|
+| API | 24 passed, 23 skipped (no MongoDB) | 47 passed against MongoDB 7 |
+| Web unit | 20 passed | passed |
+| Playwright | 21 passed, 7 skipped | 21 passed, 7 skipped |
 
-The database suites run only in CI; see the checks of the pull request for their result. Lighthouse has not been measured on a deployed build yet.
+The first CI run failed twice, both real bugs: version 1 accounts could not sign in (the login query required `isDemo: false`, a field old documents lack) and the gallery lost a filter when two changes happened quickly. Both are fixed in the commits that follow. Lighthouse has not been measured on a deployed build yet.
