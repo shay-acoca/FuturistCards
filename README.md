@@ -8,7 +8,7 @@ Digital business cards designed in a live 3D studio, shared by link or QR code, 
 
 | | URL | Notes |
 |---|---|---|
-| Web app | https://futuristcards-web.onrender.com | Render static site (not deployed yet from this branch, see [Deployment](#deployment)) |
+| Web app | https://futuristcards-web.onrender.com | Render static site, deployed from `final-production` |
 | API | https://futuristcards.onrender.com/api/health | Render free plan: the first request after a pause can take 30–60 s |
 
 No sign-up needed: open **Studio**, design a card and press **Publish**. The app creates a private demo sandbox (a temporary user plus your card) that MongoDB deletes after 24 hours.

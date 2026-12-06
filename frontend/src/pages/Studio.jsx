@@ -248,7 +248,7 @@ export default function Studio() {
             {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
             {!token && !meta.id && <p className="text-center text-xs text-white/45">{t('studio.demoNote')}</p>}
             {apiStatus === 'checking' && !meta.id && <Notice tone="busy">{t('status.waking')}</Notice>}
-            {apiStatus === 'offline' && <Notice tone="warn">{t('status.offline')}</Notice>}
+            {(apiStatus === 'offline' || apiStatus === 'degraded') && <Notice tone="warn">{t('status.offline')}</Notice>}
           </div>
         </section>
 

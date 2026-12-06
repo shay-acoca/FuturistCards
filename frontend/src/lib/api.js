@@ -6,8 +6,10 @@ export class ApiError extends Error {
     this.status = status;
     this.errors = errors || [];
   }
+  // 0: network failure or timeout. 503: the API is up but its database is not.
+  // Either way the app keeps working with bundled data and device drafts.
   get offline() {
-    return this.status === 0;
+    return this.status === 0 || this.status === 503;
   }
 }
 
