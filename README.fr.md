@@ -26,7 +26,7 @@ C'était mon projet final de la formation Full Stack de HackerU (septembre 2025 
 | Partie | Technologies |
 | --- | --- |
 | Front-end | React 19, Vite, React Router 7, Tailwind CSS, Framer Motion, Zustand, qrcode, html-to-image |
-| API | Node.js 22, Express 4, Mongoose 8, Joi, JWT, bcrypt, Helmet, express-rate-limit |
+| API | Node.js 22, Express 4, Mongoose 9, Joi, JWT, bcrypt, Helmet, express-rate-limit |
 | Base de données | MongoDB Atlas |
 | Tests et hébergement | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 

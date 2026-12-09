@@ -32,7 +32,7 @@
 | שכבה | טכנולוגיות |
 | --- | --- |
 | צד לקוח | React 19, Vite, React Router 7, Tailwind CSS, Framer Motion, Zustand, qrcode, html-to-image |
-| API | Node.js 22, Express 4, Mongoose 8, Joi, JWT, bcrypt, Helmet, express-rate-limit |
+| API | Node.js 22, Express 4, Mongoose 9, Joi, JWT, bcrypt, Helmet, express-rate-limit |
 | מסד נתונים | MongoDB Atlas |
 | בדיקות ואחסון | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 
