@@ -6,6 +6,10 @@
 
 Des cartes de visite numériques créées dans un studio 3D en direct, partagées par lien ou QR code, et ajoutées aux contacts d'un téléphone en un geste.
 
+<a href="https://futuristcards-web.onrender.com"><img src="docs/screenshot.jpg" alt="Page d'accueil de FuturistCards : des cartes de visite 3D sur fond sombre" width="100%"></a>
+
+**[Démo en ligne → futuristcards-web.onrender.com](https://futuristcards-web.onrender.com)** · site statique, toujours en ligne, sans inscription
+
 ## Présentation
 
 C'était mon projet final de la formation Full Stack de HackerU (septembre 2025 à janvier 2026). Le sujet : une application CRUD de cartes de visite. En décembre 2026, je l'ai fait auditer : la première API avait un compte de démo partagé que n'importe qui pouvait supprimer, et des vérifications de propriétaire manquantes. La version 2 corrige cela et transforme les cartes en quelque chose qu'on a vraiment envie de partager.
