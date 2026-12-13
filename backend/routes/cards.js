@@ -77,7 +77,7 @@ module.exports = function cardRoutes(config, requireUser) {
       const card =
         req.query.preview === '1'
           ? await Card.findOne(filter)
-          : await Card.findOneAndUpdate(filter, { $inc: { views: 1 } }, { new: true });
+          : await Card.findOneAndUpdate(filter, { $inc: { views: 1 } }, { returnDocument: 'after' });
       if (!card) return res.status(404).json({ message: 'Card not found' });
       return res.json({ card: card.toPublic() });
     })

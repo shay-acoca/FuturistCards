@@ -8,6 +8,10 @@
 
 כרטיסי ביקור דיגיטליים שמעוצבים בסטודיו תלת־ממדי חי, משותפים בקישור או בקוד QR, ונשמרים באנשי הקשר של הטלפון בלחיצה אחת.
 
+<a href="https://futuristcards-web.onrender.com"><img src="docs/screenshot.jpg" alt="דף הבית של FuturistCards: כרטיסי ביקור תלת־ממדיים על רקע כהה" width="100%"></a>
+
+**[הדגמה חיה ← futuristcards-web.onrender.com](https://futuristcards-web.onrender.com)** · אתר סטטי, תמיד זמין, בלי הרשמה
+
 ## סקירה
 
 זה היה פרויקט הגמר שלי בקורס Full Stack של HackerU (ספטמבר 2025 עד ינואר 2026). המשימה: אפליקציית CRUD לכרטיסי ביקור. בדצמבר 2026 עשיתי לו ביקורת: ב-API הראשון היה חשבון דמו משותף שכל אחד יכול היה למחוק, וחסרו בדיקות בעלות. גרסה 2 מתקנת את זה והופכת את הכרטיסים למשהו שאנשים באמת ירצו לשתף.
@@ -32,7 +36,7 @@
 | שכבה | טכנולוגיות |
 | --- | --- |
 | צד לקוח | React 19, Vite, React Router 7, Tailwind CSS, Framer Motion, Zustand, qrcode, html-to-image |
-| API | Node.js 22, Express 4, Mongoose 8, Joi, JWT, bcrypt, Helmet, express-rate-limit |
+| API | Node.js 22, Express 4, Mongoose 9, Joi, JWT, bcrypt, Helmet, express-rate-limit |
 | מסד נתונים | MongoDB Atlas |
 | בדיקות ואחסון | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 

@@ -6,6 +6,10 @@
 
 Digital business cards designed in a live 3D studio, shared by link or QR code, and saved to a phone's contacts in one tap.
 
+<a href="https://futuristcards-web.onrender.com"><img src="docs/screenshot.jpg" alt="FuturistCards home page: 3D business cards floating over a dark background" width="100%"></a>
+
+**[Live demo → futuristcards-web.onrender.com](https://futuristcards-web.onrender.com)** · static site, always on, no sign-up needed
+
 ## Overview
 
 This was my final project for the HackerU Full Stack course (September 2025 to January 2026). The brief was a business-card CRUD app. In December 2026 I had it audited: the first API had a shared demo account anyone could delete and missing ownership checks. Version 2 fixes that and turns the cards into something people would actually share.
@@ -26,7 +30,7 @@ This was my final project for the HackerU Full Stack course (September 2025 to J
 | Layer | What is used |
 | --- | --- |
 | Front end | React 19, Vite, React Router 7, Tailwind CSS, Framer Motion, Zustand, qrcode, html-to-image |
-| API | Node.js 22, Express 4, Mongoose 8, Joi, JWT, bcrypt, Helmet, express-rate-limit |
+| API | Node.js 22, Express 4, Mongoose 9, Joi, JWT, bcrypt, Helmet, express-rate-limit |
 | Database | MongoDB Atlas |
 | Tests and hosting | Jest + Supertest, Vitest, Playwright, GitHub Actions, Render |
 
