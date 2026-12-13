@@ -47,7 +47,7 @@ test('the studio shows field errors and keeps work on the device when offline', 
 
   await page.getByLabel('Website').fill('https://example.com/me');
   await publishButton(page, testInfo).click();
-  await expect(page.getByText('saved on this device', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/^Saved on this device\. Publish again/)).toBeVisible();
   await expect(page).toHaveURL(/\/studio\/local-/);
 
   await page.goto('/cards');
@@ -60,7 +60,7 @@ test('when the API answers but its database is down, the studio saves on the dev
   await page.goto('/studio');
   await expect(page.getByText('The server is not reachable.', { exact: false })).toBeVisible();
   await publishButton(page, testInfo).click();
-  await expect(page.getByText('saved on this device', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/^Saved on this device\. Publish again/)).toBeVisible();
   await expect(page).toHaveURL(/\/studio\/local-/);
   await page.goto('/c/maya-ronen');
   await expect(page.getByRole('heading', { level: 1, name: 'Maya Ronen' })).toBeVisible();

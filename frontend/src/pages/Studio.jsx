@@ -50,11 +50,18 @@ export default function Studio() {
   const [touched, setTouched] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const loadedFor = useRef(null);
+  // Set while the studio moves itself to a new URL after a save (new card or device draft).
+  // Store updates can render once before the router does; those renders must not reload the card.
+  const redirectTo = useRef(null);
 
   useDocumentTitle(meta.id ? t('studio.editTitle') : t('studio.newTitle'));
 
   // Load the card for this URL once: an API card, a device draft, or a new card.
   useEffect(() => {
+    if (redirectTo.current) {
+      if (routeId !== redirectTo.current) return;
+      redirectTo.current = null;
+    }
     const key = routeId || `new:${params.get('template') || ''}`;
     if (loadedFor.current === key) return;
     loadedFor.current = key;
@@ -145,6 +152,7 @@ export default function Studio() {
       if (wasNew) {
         setStudio(null);
         loadedFor.current = saved.id;
+        redirectTo.current = saved.id;
         navigate(`/studio/${saved.id}`, { replace: true });
         setShareOpen(true);
       }
@@ -156,6 +164,7 @@ export default function Studio() {
         if (!meta.localId) {
           setStudio(null);
           loadedFor.current = localId;
+          redirectTo.current = localId;
           navigate(`/studio/${localId}`, { replace: true });
         }
         setMeta((m) => ({ ...m, localId }));
